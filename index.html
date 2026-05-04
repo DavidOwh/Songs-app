@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>诗歌本 Song Book</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-cross">✝</span>
+        <div>
+          <div class="logo-title">诗歌本</div>
+          <div class="logo-sub">Praise & Worship Song Book</div>
+        </div>
+      </div>
+      <button class="font-toggle" id="fontToggle" title="调整字体大小">A+</button>
+    </div>
+  </header>
+
+  <!-- MAIN VIEW -->
+  <main class="main" id="mainView">
+
+    <!-- SEARCH BAR -->
+    <div class="search-wrap">
+      <input class="search-input" id="searchInput" type="text" placeholder="🔍 搜索歌曲 Search songs..." />
+    </div>
+
+    <!-- FILTER TABS -->
+    <div class="filter-section">
+      <div class="filter-label">方言 Dialect</div>
+      <div class="filter-row" id="dialectFilter">
+        <button class="filter-btn active" data-dialect="all">全部 All</button>
+        <button class="filter-btn" data-dialect="hokkien">福建话 Hokkien</button>
+        <button class="filter-btn" data-dialect="cantonese">广东话 Cantonese</button>
+        <button class="filter-btn" data-dialect="mandarin">华语 Mandarin</button>
+      </div>
+    </div>
+
+    <div class="filter-section">
+      <div class="filter-label">主题 Theme</div>
+      <div class="filter-row" id="themeFilter">
+        <button class="filter-btn active" data-theme="all">全部 All</button>
+        <button class="filter-btn" data-theme="praise">赞美 Praise</button>
+        <button class="filter-btn" data-theme="worship">敬拜 Worship</button>
+        <button class="filter-btn" data-theme="gospel">福音 Gospel</button>
+        <button class="filter-btn" data-theme="comfort">安慰 Comfort</button>
+        <button class="filter-btn" data-theme="prayer">祷告 Prayer</button>
+      </div>
+    </div>
+
+    <!-- RESULTS COUNT -->
+    <div class="results-info" id="resultsInfo"></div>
+
+    <!-- SONG GRID -->
+    <div class="song-grid" id="songGrid"></div>
+
+  </main>
+
+  <!-- SONG DETAIL VIEW -->
+  <div class="detail-view" id="detailView">
+    <div class="detail-header">
+      <button class="back-btn" id="backBtn">← 返回 Back</button>
+      <div class="detail-actions">
+        <button class="action-btn" id="favoriteBtn" title="收藏">♡</button>
+        <button class="action-btn" id="presentBtn" title="全屏展示">⛶</button>
+        <button class="action-btn" id="shareBtn" title="分享 WhatsApp">📲</button>
+      </div>
+    </div>
+    <div class="detail-body" id="detailBody"></div>
+  </div>
+
+  <!-- FULLSCREEN / PRESENTATION VIEW -->
+  <div class="fullscreen-view" id="fullscreenView">
+    <button class="fs-close" id="fsClose">✕</button>
+    <div class="fs-content" id="fsContent"></div>
+    <div class="fs-nav">
+      <button class="fs-btn" id="fsPrev">‹</button>
+      <span class="fs-page" id="fsPage"></span>
+      <button class="fs-btn" id="fsNext">›</button>
+    </div>
+  </div>
+
+  <script src="songs.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
